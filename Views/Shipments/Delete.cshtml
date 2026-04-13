@@ -1,0 +1,64 @@
+﻿@model SalesProductsWeb.Models.Shipment
+
+@{
+    ViewData["Title"] = "Удалить отгрузку";
+}
+
+<h1 class="text-danger-custom">Удалить эту отгрузку?</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Дата
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Date)
+        </dd>
+        <dt class="col-sm-2">
+            Сотрудник
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Employee.FullName)
+        </dd>
+        <dt class = "col-sm-2">
+           Покупатель
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Customer.FullName)
+        </dd>  
+        <dt class="col-sm-2">
+            Номер телефона покупателя
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Customer.PhoneNumberString)
+        </dd>
+    </dl>
+</div>
+    <h2>Состав отгрузки</h2>
+    <table class="table">
+        <thead>
+            <tr>
+            <th>Товар</th>
+                <th>Количество</th>
+                <th>Цена продажи</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ShipmentCompositions)
+            {
+                <tr>
+                    <td>@item.Product.Name</td>
+                    <td>@item.QuantityProduct</td>
+                <td>@item.SalePrice.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ShipmentId" />
+        <input type="submit" value="Удалить" class="btn btn-danger" /> |
+        <a asp-action="Index" class="link-accent">Назад</a>
+    </form>
+</div>

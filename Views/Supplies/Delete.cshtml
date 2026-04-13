@@ -1,0 +1,65 @@
+﻿@model SalesProductsWeb.Models.Supply
+
+@{
+    ViewData["Title"] = "Удалить поставку";
+}
+
+<h1 class="text-danger-custom">Удалить эту поставку?</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Дата
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Date)
+        </dd>
+        <dt class="col-sm-2">
+            Сотрудник
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Employee.FullName)
+        </dd>
+        <dt class="col-sm-2">
+            Поставщик
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Supplier.Name)
+        </dd>
+        <dt class="col-sm-2">
+            Номер телефона поставщика
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Supplier.PhoneNumberString)
+        </dd>
+    </dl>
+</div>
+<h2>Состав поставки</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Количество</th>
+            <th>Цена покупки</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.SupplyCompositions)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.QuantityProduct</td>
+                <td>@item.PurchasePrice.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+    
+<div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="SupplyId" />
+        <input type="submit" value="Удалить" class="btn btn-danger" /> |
+        <a asp-action="Index" class="link-accent">Назад</a>
+    </form>
+</div>

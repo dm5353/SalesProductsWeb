@@ -1,0 +1,44 @@
+﻿@model IEnumerable<SalesProductsWeb.Models.Employee>
+
+@{
+    ViewData["Title"] = "Управление сотрудниками";
+}
+
+<h1>Управление сотрудниками</h1>
+
+<p>
+    <a asp-action="Create" class="link-accent">Добавить</a>
+</p>
+<table class="table">
+    <thead>
+       <tr>
+        <th>ФИО</th>
+        <th>Роль</th>
+        <th>Логин</th>
+        <th>Пароль</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FullName)
+            </td>
+                <td>
+                    @(item.Role?.Name ?? "Не назначена")
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Login)
+            </td>
+            <td>
+                **********
+            </td>
+            <td>
+                    <a asp-action="Edit" class="link-accent" asp-route-id="@item.EmployeeId">Изменить</a> |
+                    <a asp-action="Delete" class="link-danger-custom"  asp-route-id="@item.EmployeeId">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,34 @@
+﻿@model IEnumerable<SalesProductsWeb.Models.EmployeeRole>
+
+@{
+    ViewData["Title"] = "Управление ролями";
+}
+
+<h1>Управление ролями</h1>
+
+<p>
+    <a asp-action="Create" class="link-accent">Добавить</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                    <a asp-action="Edit" class="link-accent" asp-route-id="@item.RoleId">Изменить</a> |
+                    <a asp-action="Delete" class="link-danger-custom" asp-route-id="@item.RoleId">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

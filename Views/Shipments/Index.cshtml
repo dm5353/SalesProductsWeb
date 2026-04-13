@@ -1,0 +1,58 @@
+﻿@model IEnumerable<SalesProductsWeb.Models.Shipment>
+
+@{
+    ViewData["Title"] = "Управление отгрузками";
+}
+
+<h1>Управление отгрузками</h1>
+
+@if (User.IsInRole("Менеджер"))
+                    {
+<p>
+    <a asp-action="Create" class="link-accent">Добавить</a>
+</p>
+                    }
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Дата
+            </th>
+            <th>
+                Сотрудник
+            </th>
+            <th>
+                Покупатель
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date)
+            </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Employee.FullName)
+                </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.Customer.FullName)
+            </td> 
+                <td>
+                    @if (User.IsInRole("Менеджер"))
+                    {
+                        <a asp-action="Edit" class="link-accent" asp-route-id="@item.ShipmentId">Изменить</a>
+                        @: |
+                    }
+                    <a asp-action="Details" class="link-accent" asp-route-id="@item.ShipmentId">Подробно</a>
+                    @if (User.IsInRole("Менеджер"))
+                    {
+                        @:  |
+                        <a asp-action="Delete" class="link-danger-custom" asp-route-id="@item.ShipmentId">Удалить</a>
+                    }
+                </td>
+        </tr>
+}
+    </tbody>
+</table>

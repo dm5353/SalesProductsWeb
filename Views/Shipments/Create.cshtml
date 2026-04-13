@@ -1,0 +1,131 @@
+﻿@model SalesProductsWeb.Models.Shipment
+
+@{
+    ViewData["Title"] = "Добавить отгрузку";
+}
+
+<h1>Добавить отгрузку</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Date" class="control-label">Дата</label>
+                <input asp-for="Date" type="date" class="form-control" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmployeeId" class="control-label">Сотрудник</label>
+                <select asp-for="EmployeeId" class ="form-control" asp-items="ViewBag.EmployeeId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="CustomerId" class="control-label">Покупатель</label>
+                <select asp-for="CustomerId" class ="form-control" asp-items="ViewBag.CustomerId"></select>
+            </div>
+
+            <h3>Состав отгрузки</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Количество</th>
+                        <th>Цена продажи</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.ShipmentCompositions.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                <select asp-for="ShipmentCompositions[i].ProductId" class="form-control"
+                                        asp-items="@(new SelectList(ViewBag.Products, "Value", "Text", Model.ShipmentCompositions[i].ProductId))">
+                                </select>
+                            </td>
+                            <td>
+                                <input asp-for="ShipmentCompositions[i].QuantityProduct" class="form-control" type="number" step="1" />
+                                <span asp-validation-for="ShipmentCompositions[i].QuantityProduct" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="ShipmentCompositions[i].SalePrice" class="form-control" type="number" inputmode="decimal" step="0.01" />
+                                <span asp-validation-for="ShipmentCompositions[i].SalePrice" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-danger" onclick="removeRow(this)">X</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <a class="link-accent" href="#" onclick="addRow()">Добавить товар</a>
+
+            <br></br>
+            <div class="form-actions">
+                <a asp-action="Index" class="btn btn-danger">Отмена</a>
+                <input type="submit" value="Сохранить" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        let index = @Model.ShipmentCompositions.Count;
+
+        function addRow() {
+            let table = document.querySelector("table tbody");
+
+            let row = `
+                    <tr>
+                        <td>
+                            <select name="ShipmentCompositions[${index}].ProductId" class="form-control">
+                                ${getProductsOptions()}
+                            </select>
+                        </td>
+                        <td>
+                            <input name="ShipmentCompositions[${index}].QuantityProduct"
+                                   class="form-control" type="number" step="1" value="1" />
+                        </td>
+                        <td>
+                            <input name="ShipmentCompositions[${index}].SalePrice"
+                                           class="form-control" type="number" step="0.01" inputmode="decimal" value="0.00" />
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-danger" onclick="removeRow(this)">X</button>
+                        </td>
+                    </tr>`;
+
+            table.insertAdjacentHTML("beforeend", row);
+            index++;
+
+            let form = $("form");
+            form.removeData("validator").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse(form);
+        }
+
+        function removeRow(btn) {
+            btn.closest("tr").remove();
+            reindex();
+        }
+
+        function reindex() {
+            let rows = document.querySelectorAll("table tbody tr");
+            rows.forEach((row, i) => {
+                row.querySelectorAll("input, select").forEach(input => {
+                    input.name = input.name.replace(/\[\d+\]/, `[${i}]`);
+                });
+            });
+            index = rows.length;
+        }
+
+        function getProductsOptions() {
+            return `@Html.Raw(string.Join("", ((SelectList)ViewBag.Products).Select(p => $"<option value='{p.Value}'>{p.Text.Replace("'", "\\'")}</option>")))`;
+        }
+    </script>
+}

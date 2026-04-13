@@ -1,0 +1,65 @@
+﻿@model SalesProductsWeb.Models.Product
+
+@{
+    ViewData["Title"] = "Изменить товар";
+}
+
+<h1>Изменить товар</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ProductId" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label">Название</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label">Описание</label>
+                <textarea asp-for="Description" class="form-control" style="resize: vertical;"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PurchasePrice" class="control-label">Цена покупки</label>
+                <input asp-for="PurchasePrice" class="form-control"
+                       step="0.01"
+                       lang="en"
+                       inputmode="decimal"
+                       placeholder="0.00"
+                       type="number" />
+                <span asp-validation-for="PurchasePrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SalePrice" class="control-label">Цена продажи</label>
+                <input asp-for="SalePrice" class="form-control"
+                       step="0.01"
+                       lang="en"
+                       inputmode="decimal"
+                       placeholder="0.00"
+                       type="number" />
+                <span asp-validation-for="SalePrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ShelfNumber" class="control-label">Номер полки</label>
+                <input asp-for="ShelfNumber" class="form-control" />
+                <span asp-validation-for="ShelfNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="QuantityWarehouse" class="control-label">Кол-во на складе</label>
+                <input asp-for="QuantityWarehouse" class="form-control" />
+                <span asp-validation-for="QuantityWarehouse" class="text-danger"></span>
+            </div>
+            <div class="form-actions">
+                <a asp-action="Index" class="btn btn-danger">Отмена</a>
+                <input type="submit" value="Сохранить" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

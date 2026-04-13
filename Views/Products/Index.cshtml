@@ -1,0 +1,75 @@
+﻿@model IEnumerable<SalesProductsWeb.Models.Product>
+
+@{
+    ViewData["Title"] = "Управление товарами";
+}
+
+<h1>Управление товарами</h1>
+
+@if (User.IsInRole("Кладовщик"))
+{
+    <p>
+        <a asp-action="Create" class="link-accent">Добавить</a>
+    </p>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Название
+            </th>
+            <th>
+                Описание
+            </th>
+            <th>
+                Цена покупки
+            </th>
+            <th>
+                Цена продажи
+            </th>
+            <th>
+                Номер полки
+            </th>
+            <th>
+                Кол-во на складе
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+                <td class="text-truncate" style="max-width: 300px;">
+                    @item.Description
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PurchasePrice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SalePrice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ShelfNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QuantityWarehouse)
+            </td>
+            <td>
+                    @if (User.IsInRole("Кладовщик")) 
+                    {
+                        <a asp-action="Edit" class="link-accent" asp-route-id="@item.ProductId">Изменить</a>
+                        @: |
+                    }
+                    <a asp-action="Details" class="link-accent" asp-route-id="@item.ProductId">Подробно</a>
+                    @if (User.IsInRole("Кладовщик")) {
+                    @:  |
+                    <a asp-action="Delete" class="link-danger-custom" asp-route-id="@item.ProductId">Удалить</a>
+                    }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

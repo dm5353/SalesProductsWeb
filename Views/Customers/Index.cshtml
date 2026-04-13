@@ -1,0 +1,40 @@
+﻿@model IEnumerable<SalesProductsWeb.Models.Customer>
+
+@{
+    ViewData["Title"] = "Управление покупателями";
+}
+
+<h1>Управление покупателями</h1>
+
+<p>
+    <a asp-action="Create" class="link-accent">Добавить</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                ФИО
+            </th>
+            <th>
+                Номер телефона покупателя
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhoneNumberString)
+            </td>
+            <td>
+                    <a asp-action="Edit" class="link-accent" asp-route-id="@item.CustomerId">Изменить</a> |
+                    <a asp-action="Delete" class="link-danger-custom" asp-route-id="@item.CustomerId">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

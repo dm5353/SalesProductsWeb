@@ -1,0 +1,135 @@
+﻿:root {
+    --bg-color: #F3F4F6;
+    --text-color: #1F2937;
+    --primary-color: #16A34A;
+    --danger-color: #DC2626;
+    --border-color: #D1D5DB;
+}
+
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+.text-danger-custom {
+    color: #DC2626;
+    font-weight: 600;
+}
+
+/* Общий фон */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Заголовки */
+h1, h2, h3 {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Карточка формы */
+.form-wrapper {
+    background: white;
+    border: 3px solid var(--text-color);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* Поля */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25);
+    }
+
+.btn {
+    border-color: #1F2937 !important;
+}
+
+/* Кнопки */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+    .btn-primary:hover {
+        background-color: #15803D;
+        border-color: #15803D;
+    }
+
+.btn-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+    .btn-danger:hover {
+        background-color: #B91C1C;
+        border-color: #B91C1C;
+    }
+
+/* Текст ошибок */
+.text-danger {
+    color: var(--danger-color) !important;
+}
+
+/* Кнопки внизу */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Navbar фон */
+.navbar {
+    background-color: #1F2937 !important;
+}
+
+/* Логотип (зеленый) */
+.navbar .navbar-brand {
+    color: #16A34A !important;
+    font-weight: 600;
+}
+
+/* Обычные ссылки (белые) */
+.navbar .nav-link {
+    color: #ffffff !important;
+}
+
+/* Hover эффект */
+.navbar .nav-link:hover {
+    color: #16A34A !important;
+}
+
+/* Текст справа */
+.navbar .navbar-text {
+    color: #ffffff !important;
+}
+
+.navbar .user-name {
+        color: #16A34A;
+        font-weight: 600;
+    }
+
+/* Красная ссылка (Выход) */
+.link-danger-custom {
+    color: #DC2626;
+}
+
+    .link-danger-custom:hover {
+        color: #B91C1C;
+    }
+
+/* Синяя → зелёная */
+.link-accent {
+    color: #0d6efd;
+}
+
+    /* hover и active */
+    .link-accent:hover,
+    .link-accent:active {
+        color: #16A34A;
+    }

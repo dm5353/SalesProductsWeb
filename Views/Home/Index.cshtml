@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Главная страница";
+}
+
+<h1>Главная страница</h1>
+
+<p>Вы вошли как: <strong>@ViewBag.UserName</strong></p>
+
+<h3>Меню:</h3>
+<ul>
+    @if (User.IsInRole("Директор"))
+    {
+        <li><a asp-controller="Shipments" class="link-accent" asp-action="Report">Отчёты</a></li>
+        <li><a asp-controller="Employees" class="link-accent" asp-action="Index">Управление сотрудниками</a></li>
+        <li><a asp-controller="Suppliers" class="link-accent" asp-action="Index">Управление поставщиками</a></li>
+    }
+    @if (User.IsInRole("Менеджер"))
+    {
+        <li><a asp-controller="Shipments" class="link-accent" asp-action="SalesStatistics">Статистика продаж</a></li>
+        <li><a asp-controller="Customers" class="link-accent" asp-action="Index">Управление покупателями</a></li>
+    }
+    @if (User.IsInRole("Бухгалтер"))
+    {
+        <li><a asp-controller="Shipments" class="link-accent" asp-action="Report">Отчёты</a></li>
+        <li><a asp-controller="Shipments" class="link-accent" asp-action="SalesStatistics">Статистика продаж</a></li>
+    }
+    @if (!User.IsInRole("Бухгалтер"))
+    {
+        <li><a asp-controller="Products" class="link-accent" asp-action="Index">Управление товарами</a></li>
+    }
+    @if (!User.IsInRole("Менеджер"))
+    {
+        <li><a asp-controller="Supplies" class="link-accent" asp-action="Index">Управление поставками</a></li>
+    }
+    
+    <li><a asp-controller="Shipments" class="link-accent" asp-action="Index">Управление отгрузками</a></li>
+    <li><a asp-controller="Account" class="link-danger-custom" asp-action="Logout">Выход</a></li>
+</ul>
+

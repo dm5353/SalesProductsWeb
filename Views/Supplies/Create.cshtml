@@ -1,0 +1,127 @@
+﻿@model SalesProductsWeb.Models.Supply
+
+@{
+    ViewData["Title"] = "Добавить поставку";
+}
+
+<h1>Добавить поставку</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Date">Дата</label>
+        <input asp-for="Date" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="EmployeeId">Сотрудник</label>
+        <select asp-for="EmployeeId" class="form-control" asp-items="ViewBag.EmployeeId"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SupplierId">Поставщик</label>
+        <select asp-for="SupplierId" class="form-control" asp-items="ViewBag.SupplierId"></select>
+    </div>
+
+    <h3>Состав поставки</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Количество</th>
+                <th>Цена покупки</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+    @for (int i = 0; i < Model.SupplyCompositions.Count; i++)
+    {
+        <tr>
+            <td>
+                <select asp-for="SupplyCompositions[i].ProductId" class="form-control" 
+                        asp-items="@(new SelectList(ViewBag.Products, "Value", "Text", Model.SupplyCompositions[i].ProductId))">
+                </select>
+            </td>
+            <td>
+                <input asp-for="SupplyCompositions[i].QuantityProduct" class="form-control" type="number" step="1" />
+                <span asp-validation-for="SupplyCompositions[i].QuantityProduct" class="text-danger"></span>
+            </td>
+            <td>
+                <input asp-for="SupplyCompositions[i].PurchasePrice" class="form-control" type="number" inputmode="decimal" step="0.01" />
+                <span asp-validation-for="SupplyCompositions[i].PurchasePrice" class="text-danger"></span>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger" onclick="removeRow(this)">X</button>
+            </td>
+        </tr>
+    }
+</tbody>
+    </table>
+            <a class="link-accent" href="#" onclick="addRow()">Добавить товар</a>
+
+    <br>
+
+            <div class="form-actions">
+                <a asp-action="Index" class="btn btn-danger">Отмена</a>
+                <input type="submit" value="Сохранить" class="btn btn-primary" />
+            </div>
+</form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        let index = @Model.SupplyCompositions.Count;
+
+        function addRow() {
+            let table = document.querySelector("table tbody");
+
+            let row = `
+                <tr>
+                    <td>
+                        <select name="SupplyCompositions[${index}].ProductId" class="form-control">
+                            ${getProductsOptions()}
+                        </select>
+                    </td>
+                    <td>
+                        <input name="SupplyCompositions[${index}].QuantityProduct" class="form-control" type="number" step="1" value="1" />
+                    </td>
+                    <td>
+                                <input name="SupplyCompositions[${index}].PurchasePrice" class="form-control" type="number" inputmode="decimal" step="0.01" value="0.00" />
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-danger" onclick="removeRow(this)">X</button>
+                    </td>
+                </tr>`;
+
+            table.insertAdjacentHTML("beforeend", row);
+            index++;
+        }
+
+        function removeRow(btn) {
+            btn.closest("tr").remove();
+            reindex();
+        }
+
+        function reindex() {
+            let rows = document.querySelectorAll("table tbody tr");
+            rows.forEach((row, i) => {
+                row.querySelectorAll("input, select").forEach(input => {
+                    input.name = input.name.replace(/\[\d+\]/, `[${i}]`);
+                });
+            });
+            index = rows.length;
+        }
+
+        function getProductsOptions() {
+            return `@Html.Raw(string.Join("", ((SelectList)ViewBag.Products).Select(p => $"<option value='{p.Value}'>{p.Text.Replace("'", "\\'")}</option>")))`;
+        }
+    </script>
+}
