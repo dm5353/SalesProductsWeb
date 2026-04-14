@@ -25,3 +25,5 @@ https://drive.google.com/drive/folders/1FV2xy4W-icPvik3Eycv1KFeDJcpjn-Wj?yqrid=e
 Вакансии без кандидатов
 
 Список вакансий > 3 месяцев
+
+https://chatgpt.com/share/69dd8f5e-5b60-8329-ae1c-e7d9fc5c5ffb
